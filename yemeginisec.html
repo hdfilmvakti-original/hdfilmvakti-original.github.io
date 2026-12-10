@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yeşilay - Günün Yemeği</title>
+    <style>
+        /* Klasik, sade ve modern olmayan eski web stili */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: "Times New Roman", Times, serif;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .ana-kutu {
+            border: 2px solid #2e8b57;
+            padding: 30px 25px;
+            width: 100%;
+            max-width: 520px;
+            background-color: #000000;
+        }
+
+        .logo-alani img {
+            max-width: 280px;
+            width: 100%;
+            height: auto;
+            border: 1px solid #333333;
+            background-color: #ffffff;
+            padding: 4px;
+        }
+
+        .baslik {
+            font-size: 28px;
+            font-weight: bold;
+            margin-top: 18px;
+            margin-bottom: 20px;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+        }
+
+        /* Klasik yeşil buton */
+        .sec-butonu {
+            background-color: #008000;
+            color: #ffffff;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 18px;
+            font-weight: bold;
+            padding: 12px 28px;
+            border: 3px outset #00b300;
+            cursor: pointer;
+        }
+
+        .sec-butonu:hover {
+            background-color: #006600;
+        }
+
+        .sec-butonu:active {
+            border-style: inset;
+        }
+
+        /* Seçilen yemeğin gösterildiği klasik çerçeve */
+        .sonuc-kutusu {
+            margin-top: 25px;
+            padding: 16px;
+            border: 1px dashed #008000;
+            min-height: 75px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: #080808;
+        }
+
+        .sonuc-etiket {
+            font-size: 14px;
+            color: #99cc99;
+            margin-bottom: 6px;
+            font-family: Arial, sans-serif;
+        }
+
+        .yemek-adi {
+            font-size: 22px;
+            font-weight: bold;
+            color: #33ff33;
+        }
+
+        /* Sol alt imza */
+        .sol-alt-imza {
+            position: fixed;
+            bottom: 12px;
+            left: 15px;
+            font-size: 15px;
+            color: #cccccc;
+            font-family: "Times New Roman", Times, serif;
+            background-color: #000000;
+            padding: 2px 6px;
+            border: 1px solid #222222;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ana Klasik Kutu -->
+    <div class="ana-kutu">
+        <!-- Yeşilay Logosu -->
+        <div class="logo-alani">
+            <img 
+                src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse2.mm.bing.net%2Fth%2Fid%2FOIP.eyUjNEXSs8POzTIeN94JRAHaEL%3Fr%3D0%26pid%3DApi&f=1&ipt=581d5e0e94e33b579dc017f3b368d1dd4ff9a9bf35269e849ba8bd76a9615ef5&ipo=images" 
+                alt="Yeşilay Logosu"
+                onerror="this.onerror=null; this.src='https://placehold.co/280x110/ffffff/008000?text=YESILAY';"
+            >
+        </div>
+
+        <!-- Logo Altındaki Yazı -->
+        <div class="baslik">Günün yemeği</div>
+
+        <!-- Yeşil Buton -->
+        <button type="button" class="sec-butonu" onclick="rastgeleYemekSec()">
+            Yemeğini seç
+        </button>
+
+        <!-- Seçilen Yemek Gösterim Alanı -->
+        <div class="sonuc-kutusu">
+            <div class="sonuc-etiket" id="bilgi-yazisi">Sağlıklı yaşam için butonuna tıkla (100 yemek havuzu):</div>
+            <div class="yemek-adi" id="secilen-yemek">---</div>
+        </div>
+    </div>
+
+    <!-- Sol Alt İmza -->
+    <div class="sol-alt-imza">Demir Daşdemir</div>
+
+    <script>
+        // 100 Adet Sağlıklı Yemek Listesi
+        const saglikliYemekler = [
+            "1. Izgara Tavuk Göğsü ve Haşlanmış Brokoli",
+            "2. Zeytinyağlı Enginar",
+            "3. Mercimek Çorbası ve Tam Buğday Ekmeği",
+            "4. Fırında Somon ve Kuşkonmaz",
+            "5. Zeytinyağlı Taze Fasulye",
+            "6. Bulgur Pilavı ve Ev Yapımı Cacık",
+            "7. Izgara Köfte ve Bol Yeşillikli Mevsim Salata",
+            "8. Fırında Sebzeli Mücver (Yağsız)",
+            "9. Zeytinyağlı Barbunya Pilaki",
+            "10. Haşlanmış Tavuk Suyu Çorbası",
+            "11. Kinoa ve Avokadolu Akdeniz Salatası",
+            "12. Fırında Baharatlı Karnabahar",
+            "13. Zeytinyağlı Pırasa",
+            "14. Izgara Levrek ve Roka Salatası",
+            "15. Nohutlu Semizotu Yemeği",
+            "16. Yoğurtlu Kabak Borani",
+            "17. Etli Kuru Fasulye (Az Yağlı) ve Cacık",
+            "18. Fırında Kabak Sandal (Kıymalı)",
+            "19. Zeytinyağlı Yaprak Sarma",
+            "20. Ezogelin Çorbası ve Çoban Salata",
+            "21. Izgara Hindi Göğsü ve Közlenmiş Biber",
+            "22. Buharda Pişmiş Sebze Tabağı ve Yoğurt",
+            "23. Zeytinyağlı Yer Elması",
+            "24. Fırında Çipura ve Haşlanmış Patates",
+            "25. Ispanak Yemeği (Yumurtalı veya Yoğurtlu)",
+            "26. Tarhana Çorbası ve Peynirli Salata",
+            "27. Karabuğday (Greçka) Pilavı ve Ayran",
+            "28. Fırında Mantar Sote (Az Zeytinyağlı)",
+            "29. Zeytinyağlı Kereviz Yemeği (Portakallı)",
+            "30. Izgara Bonfile ve Haşlanmış Taze Fasulye",
+            "31. Ton Balıklı Bol Yeşillikli Salata",
+            "32. Yayla Çorbası ve Izgara Sebze",
+            "33. Zeytinyağlı Bamya Yemeği",
+            "34. Fırında Tavuk Baget (Derisiz) ve Salata",
+            "35. Yeşil Mercimek Yemeği ve Yoğurt",
+            "36. Köz Patlıcan Salatası ve Izgara Köfte",
+            "37. Sebzeli Tavuk Sote",
+            "38. Zeytinyağlı Bakla ve Dereotlu Yoğurt",
+            "39. Fırında Hamsi Buğulama",
+            "40. Brokoli Çorbası (Kremasız, Sütlü)",
+            "41. Nohut Salatası (Nar Ekşili ve Maydanozlu)",
+            "42. Kıymalı Kapuska Yemeği",
+            "43. Izgara Somon ve Buharda Brüksel Lahanası",
+            "44. Yoğurtlu Semizotu Salatası ve Tam Tahıllı Ekmek",
+            "45. Fırında Patlıcan Musakka (Kızartmadan)",
+            "46. Sebzeli Mercimek Köftesi",
+            "47. Tavuklu Sezar Salata (Hafif Yoğurt Soslu)",
+            "48. Zeytinyağlı Kabak Kalye",
+            "49. Fırında Alabalık ve Yeşil Salata",
+            "50. Domates Çorbası ve Izgara Hellim Peyniri",
+            "51. Kıymalı Bezelye Yemeği",
+            "52. Firik Pilavı ve Izgara Tavuk Şiş",
+            "53. Zeytinyağlı Kırmızı Pancar Salatası",
+            "54. Fırında Biber Dolması (Zeytinyağlı)",
+            "55. Haşlama Et (Sebzeli Dana Haşlama)",
+            "56. Maş Fasulyesi Salatası",
+            "57. Mantar Çorbası ve Kepekli Tost",
+            "58. Fırında İstavrit ve Limonlu Roka",
+            "59. Kıymalı Taze Fasulye ve Ayran",
+            "60. Ispanaklı Yulaflı Omlet ve Domates",
+            "61. Zeytinyağlı Pazı Sarması",
+            "62. Izgara Palamut ve Soğan Salatası",
+            "63. Sebzeli Güveç (Az Yağlı)",
+            "64. Yoğurtlu Köz Biber ve Cevizli Salata",
+            "65. Tavuk Göğsü Haşlama ve Havuç Salatası",
+            "66. Kırmızı Mercimekli Bulgur Pilavı (Müceddere)",
+            "67. Fırında Domatesli Kabak Graten",
+            "68. Şehriyeli Tavuk Çorbası",
+            "69. Zeytinyağlı Börülce Salatası",
+            "70. Izgara Hindi Köfte ve Piyaz",
+            "71. Buharda Somon ve Ispanak Yatağı",
+            "72. Kıymalı Ispanak Borani",
+            "73. Fırında Balkabağı Çorbası",
+            "74. Lor Peynirli Cevizli Mevsim Salatası",
+            "75. Etli Nohut Yemeği ve Cacık",
+            "76. Zeytinyağlı Brüksel Lahanası",
+            "77. Izgara Tavuk Kanat (Derisiz) ve Köz Domates",
+            "78. Sebzeli Kuskus (Tam Buğday)",
+            "79. Fırında Kolyoz ve Yeşillik",
+            "80. Ayran Aşı Çorbası (Soğuk veya Sıcak)",
+            "81. Kıymalı Karnabahar Yemeği",
+            "82. Avokadolu Yumurta ve Tam Çavdar Ekmeği",
+            "83. Zeytinyağlı Şakşuka (Fırınlanmış)",
+            "84. Tavuklu Mantar Sote",
+            "85. Kırmızı Biber Dolması (Lor Peynirli Fırın)",
+            "86. Yoğurtlu Buğday Çorbası",
+            "87. Izgara Sardalya ve Çoban Salata",
+            "88. Sebzeli Omlet ve Yeşil Zeytin",
+            "89. Zeytinyağlı Havuç Tarator ve Izgara Tavuk",
+            "90. Fırında Patates ve Biberiye Eşliğinde Hindi",
+            "91. Mercimekli Ispanak Yemeği",
+            "92. Kinoa Kısırı (Bol Yeşillikli)",
+            "93. Fırında Mezgit ve Haşlanmış Sebze",
+            "94. Kabak Spagetti (Kıymalı Domates Soslu)",
+            "95. Zeytinyağlı Turp Otu Salatası ve Balık",
+            "96. Tavuklu Sebze Çorbası",
+            "97. Fırında Yumurtalı Ispanak",
+            "98. Izgara Şiş Kebap (Yağsız Dana) ve Sumaklı Soğan",
+            "99. Börülce Yemeği (Domatesli Zeytinyağlı)",
+            "100. Yoğurtlu Kereviz Salatası ve Izgara Tavuk"
+        ];
+
+        let sonSecilenIndex = -1;
+
+        function rastgeleYemekSec() {
+            let yeniIndex;
+            // Üst üste aynı yemeğin gelmemesi için kontrol
+            do {
+                yeniIndex = Math.floor(Math.random() * saglikliYemekler.length);
+            } while (yeniIndex === sonSecilenIndex && saglikliYemekler.length > 1);
+
+            sonSecilenIndex = yeniIndex;
+            const yemek = saglikliYemekler[yeniIndex];
+
+            document.getElementById("bilgi-yazisi").textContent = "Bugün senin için seçilen sağlıklı yemek:";
+            document.getElementById("secilen-yemek").textContent = yemek;
+        }
+    </script>
+</body>
+</html>
